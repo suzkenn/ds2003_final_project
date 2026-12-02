@@ -394,10 +394,10 @@ _ = fig.update_yaxes(
 )
 
 fig
-
+```
 
 ```{python}
-#| title: "Liquor Licenses vs. Public Disturbances"
+#| title: "Late Night Incidents vs. Total Incidents"
 
 import pandas as pd
 import plotly.express as px
@@ -408,16 +408,15 @@ df = pd.read_csv("data/interactive_ward_disturbances.csv")
 # Create the interactive scatter plot
 fig = px.scatter(
     df,
-    x="liquor_licenses",
-    y="disturbances",
-    color="area_type",
+    x="late_night",
+    y="incident_count",
+    color="primary_type",
     hover_name="ward",
     labels={
-        "liquor_licenses": "LIQUOR LICENSE DENSITY",
-        "disturbances": "PUBLIC DISTURBANCES"
+        "late_night": "LATE NIGHT INCIDENTS",
+        "incident_count": "INCIDENT COUNT"
     },
-    title="LIQUOR LICENSES vs. PUBLIC DISTURBANCES"
+    title="Late Night Incidents vs. Total Incidents"
 )
 
-fig.update_layout(template="plotly_white")
 fig.show()
